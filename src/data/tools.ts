@@ -584,6 +584,15 @@ export const tools: Tool[] = [
     route: "/image-tools/color-palette-generator",
     status: "available",
   },
+  {
+    id: "image-color-replacer",
+    name: "Image Color Replacer",
+    description: "Select and replace colors in images with adjustable matching tolerance and live preview.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/image-color-replacer",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
