@@ -593,6 +593,15 @@ export const tools: Tool[] = [
     route: "/image-tools/image-color-replacer",
     status: "available",
   },
+  {
+    id: "image-grayscale-converter",
+    name: "Image Grayscale Converter",
+    description: "Convert images into grayscale, black-and-white, or sepia with adjustable image controls.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/grayscale-converter",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
