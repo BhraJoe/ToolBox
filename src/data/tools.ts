@@ -602,6 +602,15 @@ export const tools: Tool[] = [
     route: "/image-tools/grayscale-converter",
     status: "available",
   },
+  {
+    id: "image-brightness-contrast-adjuster",
+    name: "Image Brightness & Contrast Adjuster",
+    description: "Adjust image brightness, contrast, exposure, shadows, highlights, and color appearance.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/brightness-contrast-adjuster",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
