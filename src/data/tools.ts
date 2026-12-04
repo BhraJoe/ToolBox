@@ -611,6 +611,15 @@ export const tools: Tool[] = [
     route: "/image-tools/brightness-contrast-adjuster",
     status: "available",
   },
+  {
+    id: "image-saturation-adjuster",
+    name: "Image Saturation Adjuster",
+    description: "Increase or decrease image saturation, adjust vibrance, and create natural or vivid color effects.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/saturation-adjuster",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
