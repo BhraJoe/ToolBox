@@ -620,6 +620,15 @@ export const tools: Tool[] = [
     route: "/image-tools/saturation-adjuster",
     status: "available",
   },
+  {
+    id: "image-sharpening",
+    name: "Image Sharpening Tool",
+    description: "Sharpen soft or blurry images and enhance fine details with adjustable sharpening controls.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/image-sharpening",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
