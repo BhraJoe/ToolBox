@@ -629,6 +629,15 @@ export const tools: Tool[] = [
     route: "/image-tools/image-sharpening",
     status: "available",
   },
+  {
+    id: "image-noise-reduction",
+    name: "Image Noise Reduction Tool",
+    description: "Reduce image grain, speckles, and unwanted noise while preserving details and edges.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/image-noise-reduction",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
