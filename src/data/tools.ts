@@ -638,6 +638,15 @@ export const tools: Tool[] = [
     route: "/image-tools/image-noise-reduction",
     status: "available",
   },
+  {
+    id: "image-vignette",
+    name: "Image Vignette Effect Tool",
+    description: "Add customizable dark or bright vignette effects with adjustable shape, position, and intensity.",
+    category: "image-tools",
+    icon: "image",
+    route: "/image-tools/image-vignette",
+    status: "available",
+  },
 
   // ── Business ───────────────────────────────────────────────────────────
   {
