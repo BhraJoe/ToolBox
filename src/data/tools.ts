@@ -66,6 +66,13 @@ export const categories: Category[] = [
     route: "/image-tools",
   },
   {
+    id: "pdf-tools",
+    name: "PDF Tools",
+    icon: "file-text",
+    description: "View, edit, convert and manage PDF documents locally.",
+    route: "/pdf-tools",
+  },
+  {
     id: "business",
     name: "Business",
     icon: "briefcase",
@@ -492,6 +499,15 @@ export const tools: Tool[] = [
     category: "image-tools",
     icon: "file-image",
     route: "/image-tools/pdf-to-image",
+    status: "available",
+  },
+  {
+    id: "pdf-editor",
+    name: "PDF Editor",
+    description: "View and edit PDF documents by adding text, highlights, drawings, shapes, and images.",
+    category: "pdf-tools",
+    icon: "file-pen",
+    route: "/pdf-tools/pdf-editor",
     status: "available",
   },
   {
