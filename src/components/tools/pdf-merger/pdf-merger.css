@@ -1,0 +1,136 @@
+.pdf-merger {
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.pdf-merger__upload {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  text-align: center;
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  transition: 0.15s ease;
+}
+.pdf-merger__upload--active { border-color: var(--color-primary); background: var(--color-primary-light); }
+.pdf-merger__upload h2 { margin: 4px 0 0; font-size: 18px; }
+.pdf-merger__upload p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.pdf-merger__upload > span { color: var(--text-tertiary); font-size: 11px; }
+.pdf-merger__upload-icon {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--color-primary); background: var(--color-primary-light);
+}
+.pdf-merger__file-input { display: none; }
+
+.pdf-merger__button,
+.pdf-merger__clear,
+.pdf-merger__merge {
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; padding: 8px 13px; font-weight: 600; cursor: pointer;
+}
+.pdf-merger__button--primary, .pdf-merger__merge { background: var(--color-primary); color: #fff; }
+.pdf-merger__button--secondary { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-primary); }
+.pdf-merger__button--ghost { background: transparent; color: var(--text-secondary); border: 0; }
+.pdf-merger__button:disabled, .pdf-merger__merge:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.pdf-merger__errors {
+  position: relative; display: grid; gap: 6px; margin-bottom: 14px;
+  padding: 10px 42px 10px 12px; border: 1px solid #fecaca;
+  border-radius: var(--radius-md); background: #fef2f2; color: #991b1b;
+}
+.pdf-merger__errors div { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; }
+.pdf-merger__errors div svg { flex: 0 0 auto; }
+.pdf-merger__errors button { position: absolute; right: 8px; top: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+
+.pdf-merger__workspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; margin-top: 16px; align-items: start; }
+.pdf-merger__documents, .pdf-merger__settings {
+  border: 1px solid var(--border-primary); border-radius: var(--radius-lg); background: var(--bg-primary);
+}
+.pdf-merger__section-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border-primary); }
+.pdf-merger__section-header h2, .pdf-merger__settings h2 { margin: 0; font-size: 15px; }
+.pdf-merger__section-header p { margin: 3px 0 0; color: var(--text-secondary); font-size: 12px; }
+.pdf-merger__clear { min-height: 34px; padding: 6px 9px; background: var(--bg-secondary); color: var(--text-secondary); border-color: var(--border-primary); }
+.pdf-merger__document-list { padding: 8px; display: grid; gap: 8px; }
+.pdf-merger__document {
+  min-width: 0; display: grid; grid-template-columns: 18px 58px minmax(0, 1fr) auto;
+  align-items: center; gap: 9px; padding: 8px;
+  border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary);
+}
+.pdf-merger__grip { color: var(--text-tertiary); cursor: grab; }
+.pdf-merger__thumbnail {
+  width: 58px; height: 72px; border: 1px solid var(--border-primary); border-radius: 5px;
+  background: var(--bg-primary); color: var(--text-tertiary); display: grid; place-items: center;
+  overflow: hidden; cursor: pointer; padding: 0;
+}
+.pdf-merger__thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.pdf-merger__document-info { min-width: 0; display: grid; gap: 5px; }
+.pdf-merger__document-info > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.pdf-merger__meta { display: flex; flex-wrap: wrap; gap: 5px; }
+.pdf-merger__meta span { font-size: 10px; color: var(--text-secondary); padding-right: 5px; border-right: 1px solid var(--border-primary); }
+.pdf-merger__meta span:last-child { border-right: 0; }
+.pdf-merger__meta .pdf-merger__ready { color: #15803d; }
+.pdf-merger__page-selection { display: grid; grid-template-columns: 38px minmax(100px, 180px) minmax(70px, 1fr); align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); }
+.pdf-merger__page-selection input { height: 31px; min-width: 0; border: 1px solid var(--border-primary); border-radius: 6px; background: var(--bg-primary); color: var(--text-primary); padding: 0 8px; }
+.pdf-merger__page-selection small { font-size: 10px; }
+.pdf-merger__invalid { color: #dc2626; }
+.pdf-merger__document-actions { display: grid; grid-template-columns: repeat(2, 32px); gap: 4px; }
+.pdf-merger__document-actions button,
+.pdf-merger__icon-button {
+  width: 32px; height: 32px; border: 1px solid var(--border-primary); border-radius: 6px;
+  background: var(--bg-primary); color: var(--text-secondary); display: grid; place-items: center; cursor: pointer;
+}
+.pdf-merger__document-actions button:disabled { opacity: 0.35; cursor: not-allowed; }
+.pdf-merger__document-actions .pdf-merger__remove { color: #dc2626; }
+
+.pdf-merger__settings { position: sticky; top: 12px; display: grid; gap: 12px; padding: 14px; }
+.pdf-merger__settings label { display: grid; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+.pdf-merger__settings input { height: 38px; width: 100%; border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-primary); padding: 0 9px; }
+.pdf-merger__settings .pdf-merger__checkbox { grid-template-columns: 18px 1fr; align-items: start; }
+.pdf-merger__settings .pdf-merger__checkbox input { width: 16px; height: 16px; margin: 2px 0; accent-color: var(--color-primary); }
+.pdf-merger__checkbox span { display: grid; gap: 2px; }
+.pdf-merger__checkbox strong { color: var(--text-primary); }
+.pdf-merger__checkbox small, .pdf-merger__order span { color: var(--text-secondary); }
+.pdf-merger__order { display: grid; gap: 3px; padding: 9px; border-radius: var(--radius-md); background: var(--bg-secondary); font-size: 12px; }
+.pdf-merger__order span { font-size: 11px; }
+.pdf-merger__merge { width: 100%; margin-top: 2px; }
+.pdf-merger__progress { display: grid; gap: 6px; font-size: 11px; }
+.pdf-merger__progress > div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.pdf-merger__progress-track { height: 6px; overflow: hidden; border-radius: 99px; background: var(--bg-secondary); }
+.pdf-merger__progress-track span { display: block; height: 100%; background: var(--color-primary); transition: width 0.2s; }
+
+.pdf-merger__result {
+  max-width: 760px; margin: 20px auto; padding: 34px 24px;
+  border: 1px solid var(--border-primary); border-radius: var(--radius-lg);
+  background: var(--bg-primary); text-align: center;
+}
+.pdf-merger__result-icon { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: #dcfce7; color: #15803d; }
+.pdf-merger__result h2 { margin: 0; }
+.pdf-merger__result > p { color: var(--text-secondary); font-size: 13px; }
+.pdf-merger__summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
+.pdf-merger__summary div { min-width: 0; display: grid; gap: 5px; padding: 12px 8px; border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary); }
+.pdf-merger__summary span { color: var(--text-secondary); font-size: 11px; }
+.pdf-merger__summary strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.pdf-merger__result-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pdf-merger__spinner { animation: pdf-merger-spin 0.9s linear infinite; }
+@keyframes pdf-merger-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .pdf-merger__workspace { grid-template-columns: 1fr; }
+  .pdf-merger__settings { position: static; }
+}
+@media (max-width: 620px) {
+  .pdf-merger__upload { min-height: 200px; padding: 20px 12px; }
+  .pdf-merger__document { grid-template-columns: 14px 50px minmax(0, 1fr); }
+  .pdf-merger__thumbnail { width: 50px; height: 64px; }
+  .pdf-merger__document-actions { grid-column: 2 / -1; grid-template-columns: repeat(4, 34px); justify-content: end; }
+  .pdf-merger__page-selection { grid-template-columns: 38px minmax(90px, 1fr); }
+  .pdf-merger__page-selection small { grid-column: 2; }
+  .pdf-merger__summary { grid-template-columns: repeat(2, 1fr); }
+}

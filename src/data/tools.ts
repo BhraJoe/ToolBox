@@ -511,6 +511,15 @@ export const tools: Tool[] = [
     status: "available",
   },
   {
+    id: "pdf-merger",
+    name: "PDF Merger",
+    description: "Combine multiple PDF files into one document, arrange their order, select pages, and download the merged PDF.",
+    category: "pdf-tools",
+    icon: "file-check",
+    route: "/pdf-tools/pdf-merger",
+    status: "available",
+  },
+  {
     id: "border-generator",
     name: "CSS Border Generator",
     description: "Customize border width, style, color, radius, and export CSS.",
