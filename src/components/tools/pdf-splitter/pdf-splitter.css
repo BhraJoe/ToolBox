@@ -1,0 +1,175 @@
+.pdf-splitter {
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.pdf-splitter__upload {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  text-align: center;
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  transition: 0.15s ease;
+}
+.pdf-splitter__upload--active { border-color: var(--color-primary); background: var(--color-primary-light); }
+.pdf-splitter__upload h2 { margin: 4px 0 0; font-size: 18px; }
+.pdf-splitter__upload p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.pdf-splitter__upload > span { color: var(--text-tertiary); font-size: 11px; }
+.pdf-splitter__upload-icon {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--color-primary); background: var(--color-primary-light);
+}
+.pdf-splitter__file-input { display: none; }
+
+.pdf-splitter__button,
+.pdf-splitter__split {
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 38px; padding: 8px 13px; font-weight: 600; cursor: pointer;
+}
+.pdf-splitter__button--primary, .pdf-splitter__split { background: var(--color-primary); color: #fff; }
+.pdf-splitter__button--secondary { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-primary); }
+.pdf-splitter__button--ghost { background: transparent; color: var(--text-secondary); border: 0; }
+.pdf-splitter__button:disabled, .pdf-splitter__split:disabled { opacity: 0.55; cursor: not-allowed; }
+.pdf-splitter__icon-button {
+  width: 32px; height: 32px; border: 1px solid var(--border-primary); border-radius: 6px;
+  background: var(--bg-primary); color: var(--text-secondary); display: grid; place-items: center; cursor: pointer;
+}
+
+.pdf-splitter__errors {
+  position: relative; display: grid; gap: 6px; margin-bottom: 14px;
+  padding: 10px 42px 10px 12px; border: 1px solid #fecaca;
+  border-radius: var(--radius-md); background: #fef2f2; color: #991b1b;
+}
+.pdf-splitter__errors div { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; }
+.pdf-splitter__errors div svg { flex: 0 0 auto; }
+.pdf-splitter__errors button { position: absolute; right: 8px; top: 8px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+
+.pdf-splitter__workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 16px; align-items: start; }
+
+.pdf-splitter__document-info,
+.pdf-splitter__pages,
+.pdf-splitter__settings {
+  border: 1px solid var(--border-primary); border-radius: var(--radius-lg); background: var(--bg-primary);
+}
+
+.pdf-splitter__section-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border-primary); }
+.pdf-splitter__section-header h2 { margin: 0; font-size: 15px; }
+.pdf-splitter__section-header p { margin: 3px 0 0; color: var(--text-secondary); font-size: 12px; }
+
+.pdf-splitter__document-meta { padding: 14px; display: grid; gap: 8px; }
+.pdf-splitter__document-meta > div { display: grid; gap: 3px; }
+.pdf-splitter__document-meta span { color: var(--text-secondary); font-size: 11px; }
+.pdf-splitter__document-meta strong { color: var(--text-primary); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pdf-splitter__document-preview-wrap { padding: 0 14px 14px; }
+.pdf-splitter__document-preview {
+  width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border-primary); border-radius: 6px; background: var(--bg-secondary);
+}
+
+.pdf-splitter__page-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.pdf-splitter__page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 10px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.pdf-splitter__page-card {
+  border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary);
+  transition: 0.15s ease;
+}
+.pdf-splitter__page-card--selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-light); }
+.pdf-splitter__page-card-label { display: grid; gap: 6px; padding: 8px; cursor: pointer; }
+.pdf-splitter__page-checkbox { width: 16px; height: 16px; accent-color: var(--color-primary); margin: 0 auto; }
+.pdf-splitter__page-thumbnail-wrap {
+  width: 100%; aspect-ratio: 1 / 1.4; border: 1px solid var(--border-primary); border-radius: 4px;
+  background: var(--bg-primary); color: var(--text-tertiary); display: grid; place-items: center;
+  overflow: hidden;
+}
+.pdf-splitter__page-thumbnail { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.pdf-splitter__page-thumbnail-placeholder { width: 100%; height: 100%; display: grid; place-items: center; }
+.pdf-splitter__page-number { text-align: center; font-size: 11px; color: var(--text-secondary); }
+
+.pdf-splitter__settings { position: sticky; top: 12px; display: grid; gap: 12px; padding: 14px; }
+.pdf-splitter__settings label { display: grid; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+.pdf-splitter__settings input,
+.pdf-splitter__settings select,
+.pdf-splitter__input,
+.pdf-splitter__select {
+  height: 38px; width: 100%; border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-primary); padding: 0 9px;
+}
+.pdf-splitter__settings small { font-size: 10px; color: var(--text-tertiary); }
+.pdf-splitter__split { width: 100%; margin-top: 2px; }
+.pdf-splitter__progress { display: grid; gap: 6px; font-size: 11px; }
+.pdf-splitter__progress > div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.pdf-splitter__progress-track { height: 6px; overflow: hidden; border-radius: 99px; background: var(--bg-secondary); }
+.pdf-splitter__progress-track span { display: block; height: 100%; background: var(--color-primary); transition: width 0.2s; }
+.pdf-splitter__validation-error { color: #dc2626; font-size: 12px; padding: 8px; background: #fef2f2; border-radius: var(--radius-md); border: 1px solid #fecaca; }
+
+.pdf-splitter__result {
+  max-width: 760px; margin: 20px auto; padding: 34px 24px;
+  border: 1px solid var(--border-primary); border-radius: var(--radius-lg);
+  background: var(--bg-primary); text-align: center;
+}
+.pdf-splitter__result-icon { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: #dcfce7; color: #15803d; }
+.pdf-splitter__result h2 { margin: 0; }
+.pdf-splitter__result > p { color: var(--text-secondary); font-size: 13px; }
+.pdf-splitter__summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
+.pdf-splitter__summary div { min-width: 0; display: grid; gap: 5px; padding: 12px 8px; border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary); }
+.pdf-splitter__summary span { color: var(--text-secondary); font-size: 11px; }
+.pdf-splitter__summary strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.pdf-splitter__result-list { display: grid; gap: 10px; margin: 16px 0; text-align: left; }
+.pdf-splitter__result-item {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  padding: 12px; border: 1px solid var(--border-primary); border-radius: var(--radius-md); background: var(--bg-secondary);
+}
+.pdf-splitter__result-item-info { min-width: 0; display: grid; gap: 6px; }
+.pdf-splitter__result-item-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.pdf-splitter__result-item-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--text-secondary); }
+.pdf-splitter__result-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-splitter__result-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pdf-splitter__spinner { animation: pdf-splitter-spin 0.9s linear infinite; }
+@keyframes pdf-splitter-spin { to { transform: rotate(360deg); } }
+
+/* Preview modal */
+.pdf-splitter__preview-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.pdf-splitter__preview {
+  width: 100%; max-width: 900px; max-height: 90vh;
+  border-radius: var(--radius-lg); background: var(--bg-primary); border: 1px solid var(--border-primary);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.pdf-splitter__preview-header {
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+.pdf-splitter__preview-title-wrap { display: flex; align-items: center; gap: 10px; }
+.pdf-splitter__preview-title-wrap h2 { margin: 0; font-size: 15px; }
+.pdf-splitter__preview-title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 400px; }
+.pdf-splitter__preview-meta { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 16px; font-size: 11px; color: var(--text-secondary); border-bottom: 1px solid var(--border-primary); }
+.pdf-splitter__preview-canvas-wrap { flex: 1; min-height: 300px; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; }
+.pdf-splitter__preview-canvas { box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff; }
+.pdf-splitter__preview-footer { display: flex; justify-content: flex-end; padding: 12px 16px; border-top: 1px solid var(--border-primary); }
+
+@media (max-width: 900px) {
+  .pdf-splitter__workspace { grid-template-columns: 1fr; }
+  .pdf-splitter__settings { position: static; }
+}
+@media (max-width: 620px) {
+  .pdf-splitter__upload { min-height: 200px; padding: 20px 12px; }
+  .pdf-splitter__page-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .pdf-splitter__summary { grid-template-columns: repeat(2, 1fr); }
+  .pdf-splitter__result-item { grid-template-columns: 1fr; }
+}

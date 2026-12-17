@@ -520,6 +520,15 @@ export const tools: Tool[] = [
     status: "available",
   },
   {
+    id: "pdf-splitter",
+    name: "PDF Splitter",
+    description: "Split PDF documents into individual pages or custom page ranges and download the resulting files.",
+    category: "pdf-tools",
+    icon: "scissors",
+    route: "/pdf-tools/pdf-splitter",
+    status: "available",
+  },
+  {
     id: "border-generator",
     name: "CSS Border Generator",
     description: "Customize border width, style, color, radius, and export CSS.",

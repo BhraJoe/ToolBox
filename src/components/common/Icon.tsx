@@ -66,6 +66,7 @@ import {
   Key,
   FileDiff,
   Copy,
+  Scissors,
   Trash2,
   X,
   QrCode,
@@ -161,6 +162,7 @@ const iconMap: Record<string, ComponentType<LucideProps>> = {
   save: Save,
   logout: LogOut,
   stamp: Stamp,
+  scissors: Scissors,
 };
 
 interface IconProps extends LucideProps {
